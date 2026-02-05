@@ -24,8 +24,19 @@ const fortunes = [
 
 /* 
 TODO:
-- [ ] Add an event listener to the ask button that:
-  - [ ] hides the eight ball (hint: adjust the style.display property)
-  - [ ] generates a random fortune from the fortunes array
-  - [ ] shows the fortune in the answer element
+- [x] Add an event listener to the ask button that:
+  - [x] hides the eight ball (hint: adjust the style.display property)
+  - [x] generates a random fortune from the fortunes array
+  - [x] shows the fortune in the answer element
 */
+
+const eightBall = document.querySelector('#eight');
+const answer = document.querySelector('#answer');
+const askButton = document.querySelector('#ask-btn');
+
+askButton.addEventListener('click', () => {
+  eightBall.style.display = 'none';
+  const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+  answer.style.display = 'block';
+  answer.textContent = randomFortune;
+});

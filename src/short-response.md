@@ -37,6 +37,12 @@ But an error is thrown.
 
 **Your Answer:**
 
+1. The `<script>` is incorrectly placed inside of the **head**, when it is supposed to be at the **end** of the `<body>`.
+
+2. This error occurs because when you try to run your script to find an element, not adding `<script>` will result in `null`. Script ensures all have been loaded into the DOM so javascript can access them.
+
+3. Remove `<script>` from the **head** section and place it at the end of the **body** section. 
+
 ## Question 2: event.target vs event.currentTarget
 
 Consider this HTML:
@@ -60,6 +66,9 @@ div.addEventListener('click', (event) => {
 When a user clicks the button, both `event.target` and `event.currentTarget` are logged. Explain what each property represents in this scenario and why they might be different.
 
 **Your Answer:**
+
+- `event.target` was triggered by the element that was **clicked**.
+- `event.currentTarget` refers to the element that is listening for the event. In this case, it would be a section that is being **clicked**.
 
 ## Question 3: Creating Elements Dynamically
 
@@ -96,6 +105,7 @@ However, when the page loads and the code is executed, the user isn't able to se
 
 **Your Answer:**
 
+- The only thing that exists in the file is `<div>`. In order to get the `img`, `h3`, and `p` you will need to append them inside the **product card**.
 
 ## Question 4: Event Delegation and event.target.closest()
 
@@ -136,6 +146,10 @@ todoList.addEventListener('click', (event) => {
 
 **Your Answer:**
 
+1. The name of this approach is **"Event Delegation,"** while the alternative is using **individual** event listeners. Event delegation is the better approach because instead of adding a listener to each child element, we add one listener to the parent and use `<event.target>` to tell us which child was clicked.
+
+2. The `event.target.closest('li')` is essential to this approach because the point of this function is to select full `#todo-lists`. And instead of selecting `headers` or `ul's`, it will instantly select the `li`.
+
 ## Question 5: NodeList
 
 Do some independent learning and reading about the `querySelectorAll()` method. Then, answer these questions:
@@ -144,3 +158,7 @@ Do some independent learning and reading about the `querySelectorAll()` method. 
 2. What is the difference between a `NodeList` and an array? Why is it important to know this difference?
 
 **Your Answer:**
+
+1. The difference between both `querySelector's` is that `All()` selects all elements matching the CSS selector, while `querySelector()` selects the **first** element that matches the CSS selector.
+
+2. The difference between `NodeList` and an array is `NodeList` supports `ForEach` and bracket notation not all array methods and can convert elements into a **true array**.

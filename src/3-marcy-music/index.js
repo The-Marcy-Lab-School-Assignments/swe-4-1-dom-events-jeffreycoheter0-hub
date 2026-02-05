@@ -32,3 +32,10 @@ const playlists = [
 ];
 
 // Add your code here...
+
+const playlistCard = document.createElement('li');
+const playlistImg = document.createElement('img');
+const playlistName = document.createElement('p');
+// AM CONFUSED PLEASE HELP
+
+document.div.append(playlistCard);
