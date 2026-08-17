@@ -37,11 +37,11 @@ But an error is thrown.
 
 **Your Answer:**
 
-1. The `<script>` is incorrectly placed inside of the **head**, when it is supposed to be at the **end** of the `<body>`.
+1. You get a `TypeError` in the console because `document.querySelector('#my-button').style.color = 'red';` is returning `null`, so trying to set `.style.color` on `null` messes things up. 
 
-2. This error occurs because when you try to run your script to find an element, not adding `<script>` will result in `null`. Script ensures all have been loaded into the DOM so javascript can access them.
+2. The `<script>` tag sitting in the `<head>` loads and runs before the `<body>` even exists. This causes `index.js` to run the querySelector that hasn't been created yet which results in a TypeError. 
 
-3. Remove `<script>` from the **head** section and place it at the end of the **body** section. 
+3. We can move the `<script>` tag out of the `<head>` and place it right before closing the `<body>` tag. That way the HTML is fully passed in the DOM before your js runs.
 
 ## Question 2: event.target vs event.currentTarget
 
@@ -67,8 +67,8 @@ When a user clicks the button, both `event.target` and `event.currentTarget` are
 
 **Your Answer:**
 
-- `event.target` was triggered by the element that was **clicked**.
-- `event.currentTarget` refers to the element that is listening for the event. In this case, it would be a section that is being **clicked**.
+- `event.target` was the element that was **clicked**, in this case the `<button>` is what the user directly clicked on.
+- `event.currentTarget` refers to the element that is listening for the event. In this case the `#button-container` div, not the button itself.
 
 ## Question 3: Creating Elements Dynamically
 
@@ -146,9 +146,8 @@ todoList.addEventListener('click', (event) => {
 
 **Your Answer:**
 
-1. The name of this approach is **"Event Delegation,"** while the alternative is using **individual** event listeners. Event delegation is the better approach because instead of adding a listener to each child element, we add one listener to the parent and use `<event.target>` to tell us which child was clicked.
-
-2. The `event.target.closest('li')` is essential to this approach because the point of this function is to select full `#todo-lists`. And instead of selecting `headers` or `ul's`, it will instantly select the `li`.
+1. The name of this approach is “Event Delegation,” while the alternative is using individual event listeners. Event delegation is the better approach because, instead of adding a listener to each child element, we add one listener to the parent, and it still works for any items added later.
+2. The `event.target.closest('li')` is essential to this approach because it walks up from whatever element was clicked, matching the nearest `li`. Without `.closest`, `event.target` could be any of the inner `<p>` tags, and you'd have no clear way to get to the parent `<li>` you would want to update. `closest()` handles that regardless of which child element was clicked. 
 
 ## Question 5: NodeList
 
@@ -159,6 +158,6 @@ Do some independent learning and reading about the `querySelectorAll()` method. 
 
 **Your Answer:**
 
-1. The difference between both `querySelector's` is that `All()` selects all elements matching the CSS selector, while `querySelector()` selects the **first** element that matches the CSS selector.
+1. The difference between both `querySelector's` is that `querySelectorAll()` selects all elements matching elements as a NodeList, while `querySelector()` returns the first match. You would use `querySelectorAll()` when you need to act on multiple elements, like adding a listener to every `todo-item`.
 
-2. The difference between `NodeList` and an array is `NodeList` supports `ForEach` and bracket notation not all array methods and can convert elements into a **true array**.
+2. A `NodeList` is similar to an array but not a true array, because it can support `forEach()` and bracket notation but not methods like `.map()` or `.filter()`. This matters because calling those directly on a NodeList throws an error. You would first need to convert it first using spread operations. 
