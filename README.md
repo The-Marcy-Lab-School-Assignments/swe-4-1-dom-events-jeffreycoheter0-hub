@@ -79,12 +79,12 @@ Create a folder called `1-counter-from-scratch/` and, inside, build a Counter ap
 
 To build this app, you will need to:
 
-- [ ] Create an `index.html` page with the following elements:
-  - [ ] An `h1` to display the current count (starting at 0)
-  - [ ] A "+" button to click to increase the count
-  - [ ] A "Reset" button to set the count back to 0
-- [ ] Create an `index.js` file that is loaded by the `index.html` file
-  - [ ] Each time the main button is clicked, increment the count and update the heading to display the current count
+- [x] Create an `index.html` page with the following elements:
+  - [x] An `h1` to display the current count (starting at 0)
+  - [x] A "+" button to click to increase the count
+  - [x] A "Reset" button to set the count back to 0
+- [x] Create an `index.js` file that is loaded by the `index.html` file
+  - [x] Each time the main button is clicked, increment the count and update the heading to display the current count
 
 Note: you do not need to use semantic elements to structure the page
 
@@ -108,11 +108,11 @@ First, get oriented:
 
 Now, to make the page interactive you will need to do the following:
 
-- [ ] Add an event listener to the "Ask" button that:
-  - [ ] hides the eight ball (hint: adjust the `style.display` property)
-  - [ ] generates a random fortune from the fortunes array
-  - [ ] sets the text of the answer element to the chosen fortune
-  - [ ] shows the answer element
+- [x] Add an event listener to the "Ask" button that:
+  - [x] hides the eight ball (hint: adjust the `style.display` property)
+  - [x] generates a random fortune from the fortunes array
+  - [x] sets the text of the answer element to the chosen fortune
+  - [x] shows the answer element
 
 ## Coding Part 3: Marcy Music
 
@@ -136,15 +136,15 @@ First, get oriented:
 
 Your task is to use JavaScript and the DOM to dynamically create the playlist cards and add interactivity such that when you click on a playlist, it will be marked as "selected" and will be shown as "now playing".
 
-- [ ] In `index.js`, for each playlist in the given `playlists` array, create a list item with the playlist title and image:
+- [x] In `index.js`, for each playlist in the given `playlists` array, create a list item with the playlist title and image:
     ```html
     <li class="playlist-card" data-title="Chill Vibes">
       <img src="./img/playlist-chill.jpg"  alt="Chill Vibes playlist cover" />
       <p>Chill Vibes</p>
     </li>
     ```
-- [ ] Add a click event listener to the playlist cards that:
-  - [ ] Adds the `"selected"` class on the clicked playlist card
-  - [ ] Sets the `#now-playing-title` span text content to be the title of playlist that was last clicked
-  - [ ] Removes the `"selected"` class from the previously selected card.
-- [ ] Use event delegation to handle all click events rather than adding an event listener to every single card.
+- [x] Add a click event listener to the playlist cards that:
+  - [x] Adds the `"selected"` class on the clicked playlist card
+  - [x] Sets the `#now-playing-title` span text content to be the title of playlist that was last clicked
+  - [x] Removes the `"selected"` class from the previously selected card.
+- [x] Use event delegation to handle all click events rather than adding an event listener to every single card.

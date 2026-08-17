@@ -37,6 +37,12 @@ But an error is thrown.
 
 **Your Answer:**
 
+1. You get a `TypeError` in the console because `document.querySelector('#my-button').style.color = 'red';` is returning `null`, so trying to set `.style.color` on `null` messes things up. 
+
+2. The `<script>` tag sitting in the `<head>` loads and runs before the `<body>` even exists. This causes `index.js` to run the querySelector that hasn't been created yet which results in a TypeError. 
+
+3. We can move the `<script>` tag out of the `<head>` and place it right before closing the `<body>` tag. That way the HTML is fully passed in the DOM before your js runs.
+
 ## Question 2: event.target vs event.currentTarget
 
 Consider this HTML:
@@ -60,6 +66,9 @@ div.addEventListener('click', (event) => {
 When a user clicks the button, both `event.target` and `event.currentTarget` are logged. Explain what each property represents in this scenario and why they might be different.
 
 **Your Answer:**
+
+- `event.target` was the element that was **clicked**, in this case the `<button>` is what the user directly clicked on.
+- `event.currentTarget` refers to the element that is listening for the event. In this case the `#button-container` div, not the button itself.
 
 ## Question 3: Creating Elements Dynamically
 
@@ -96,6 +105,7 @@ However, when the page loads and the code is executed, the user isn't able to se
 
 **Your Answer:**
 
+- The only thing that exists in the file is `<div>`. In order to get the `img`, `h3`, and `p` you will need to append them inside the **product card**.
 
 ## Question 4: Event Delegation and event.target.closest()
 
@@ -136,6 +146,9 @@ todoList.addEventListener('click', (event) => {
 
 **Your Answer:**
 
+1. The name of this approach is “Event Delegation,” while the alternative is using individual event listeners. Event delegation is the better approach because, instead of adding a listener to each child element, we add one listener to the parent, and it still works for any items added later.
+2. The `event.target.closest('li')` is essential to this approach because it walks up from whatever element was clicked, matching the nearest `li`. Without `.closest`, `event.target` could be any of the inner `<p>` tags, and you'd have no clear way to get to the parent `<li>` you would want to update. `closest()` handles that regardless of which child element was clicked. 
+
 ## Question 5: NodeList
 
 Do some independent learning and reading about the `querySelectorAll()` method. Then, answer these questions:
@@ -144,3 +157,7 @@ Do some independent learning and reading about the `querySelectorAll()` method. 
 2. What is the difference between a `NodeList` and an array? Why is it important to know this difference?
 
 **Your Answer:**
+
+1. The difference between both `querySelector's` is that `querySelectorAll()` selects all elements matching elements as a NodeList, while `querySelector()` returns the first match. You would use `querySelectorAll()` when you need to act on multiple elements, like adding a listener to every `todo-item`.
+
+2. A `NodeList` is similar to an array but not a true array, because it can support `forEach()` and bracket notation but not methods like `.map()` or `.filter()`. This matters because calling those directly on a NodeList throws an error. You would first need to convert it first using spread operations. 
